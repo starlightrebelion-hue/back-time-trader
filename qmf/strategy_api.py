@@ -88,9 +88,14 @@ def visible_index(visible) -> int:
 
     El framework entrega ``visible`` como prefijo del feed, de modo que
     ``len(visible) - 1`` es la barra actual. Los arrays precalculados en
-    ``params['_...']`` se indexan con este valor.
+    ``params['_...']`` se indexan con este valor. Algunos objetos ``visible``
+    (p.ej. un ``SimpleNamespace`` de prueba) no implementan ``__len__``; en
+    ese caso se cae a ``len(visible.closes)``.
     """
-    return len(visible) - 1
+    try:
+        return len(visible) - 1
+    except TypeError:
+        return len(visible.closes) - 1
 
 
 def last_close(visible) -> float:
