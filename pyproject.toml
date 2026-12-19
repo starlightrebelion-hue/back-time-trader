@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmf-engine"
+version = "0.1.0"
+description = "Quantum Market Field (QMF): motor probabilistico de prediccion y simulacion de mercados sobre datos MT5 (ticks / M5)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+mt5 = ["MetaTrader5>=5.0.45"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+qmf = "qmf.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qmf*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
